@@ -1,0 +1,136 @@
+* { box-sizing: border-box }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: grid;
+  place-items: center;
+  background: #edeef5;
+  color: #211e32;
+  font: 16px Arial, sans-serif;
+}
+
+.ticket {
+  width: min(100%, 332px);
+  overflow: hidden;
+  border-radius: 19px;
+  background: white;
+  box-shadow: 0 16px 34px #3020661c;
+}
+
+header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(125deg, #42229b, #744df6 70%);
+  color: white;
+  padding: 23px 25px;
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  inset: -100px -140px -100px 44%;
+  transform: rotate(25deg) skew(-9deg);
+  border-radius: 45%;
+  background: repeating-radial-gradient(
+    ellipse at center,
+    transparent 0 8px,
+    #e1d3ff99 9px 10px
+  );
+  z-index: -1;
+}
+
+.pass {
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 42px;
+  line-height: .97;
+  letter-spacing: -2px;
+  margin: 25px 0 0;
+}
+
+section { padding: 23px 24px }
+
+.row, footer, .stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+p {
+  font-size: 13px;
+  color: #706d81;
+  margin: 5px 0 0;
+}
+
+.stepper {
+  gap: 15px;
+  font-weight: bold;
+}
+
+button {
+  background: #f1edff;
+  color: #5934c9;
+  border: 0;
+  height: 33px;
+  width: 33px;
+  border-radius: 50%;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+button:disabled { opacity: .45 }
+button:hover:enabled { background: #ddd3ff }
+
+.total {
+  border-top: 1px solid #e5e4eb;
+  margin-top: 19px;
+  padding-top: 17px;
+}
+
+#total {
+  font-size: 27px;
+  color: #623bee;
+}
+
+footer {
+  position: relative;
+  border-top: 2px dashed #e6e5ef;
+  padding: 17px 24px;
+}
+
+footer::before, footer::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #edeef5;
+}
+
+footer::before { left: -10px }
+footer::after { right: -10px }
+
+.barcode {
+  width: 48%;
+  height: 30px;
+  background: repeating-linear-gradient(
+    90deg,
+    #252338 0 2px, white 2px 5px,
+    #252338 5px 6px, white 6px 8px,
+    #252338 8px 12px, white 12px 14px,
+    #252338 14px 15px, white 15px 19px
+  );
+}
+
+small {
+  font: 12px monospace;
+  color: #706d81;
+}

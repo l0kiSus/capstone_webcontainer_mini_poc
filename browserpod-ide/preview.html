@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<style id="project-style"></style>
+</head>
+<body>
+<script>
+(() => {
+  const sheet = document.getElementById('project-style')
+  function report(type,text) {
+    parent.postMessage({channel:'preview',type,text:String(text).slice(0,2000)},'*')
+  }
+  function format(value) {
+    if (value instanceof Error) return value.stack || String(value)
+    if (value instanceof Element) return value.outerHTML
+    try {return typeof value === 'object' ? JSON.stringify(value) ?? String(value) : String(value)}
+    catch {return '[Unserializable object]'}
+  }
+  for (const type of ['log','warn','error','info','debug','result']) {
+    console[type] = (...items) => report(type,items.map(format).join(' '))
+  }
+  console.clear = () => report('clear','')
+  window.onerror = (message,url,line) => report('error',message+' · '+url.split('/').pop()+':'+line)
+  window.onunhandledrejection = event => report('error',event.reason)
+  function execute(name,code) {
+    const script = document.createElement('script')
+    script.textContent = code+'\n//# sourceURL='+name
+    document.head.append(script)
+    script.remove()
+  }
+  let previous = {}
+  let linked = false
+  let scripts = []
+  let root
+  function renderReact({app,pricing,css,runtime}) {
+    if (!root) {
+      execute('react-runtime.js',runtime)
+      const mount=document.createElement('div')
+      document.body.replaceChildren(mount)
+      root=createRoot(mount)
+      window.renderWorkshop=component=>{
+        Refresh.register(component,'workshop/App')
+        Refresh.performReactRefresh()
+        root.render(React.createElement(component))
+      }
+    }
+    sheet.textContent=css
+    // The guest handles Vite's WebSocket. Link only the two known project modules.
+    const component=app
+      .replace(/^.*?import\.meta\.hot\s*=\s*__vite__createHotContext\([^)]*\);?/,'')
+      .replace(/import\s*\{\s*price\s*\}\s*from\s*['"]\/pricing\.js[^'"]*['"];?/,'')
+      .replace(/import\s*['"]\/style\.css[^'"]*['"];?/,'')
+      .replace('export default function App','function App')
+      .replace('if (import.meta.hot) import.meta.hot.accept()','')
+    execute('App.jsx','(()=>{\n'+pricing.replace('export const price','const price')+
+      '\n'+component+'\nrenderWorkshop(App)\n})()')
+  }
+  window.onmessage = event => {
+    if (event.source !== parent) return
+    if (event.data?.channel === 'expression') {
+      const expression = event.data.expression.trim().replace(/;$/,'')
+      execute('console.js','console.result((\n'+expression+'\n))')
+      return
+    }
+    if (event.data?.channel !== 'project') return
+    if (event.data.runtime) return renderReact(event.data)
+    const {files,dependency} = event.data
+    if (!('index.html' in previous)) {
+      const doc = new DOMParser().parseFromString(files['index.html'],'text/html')
+      linked = Boolean(doc.querySelector('link[href="style.css"]'))
+      scripts = Array.from(doc.querySelectorAll('script'))
+      for (const script of scripts) script.remove()
+      document.head.append(...doc.head.querySelectorAll('style'))
+      document.body.replaceChildren(...doc.body.childNodes)
+      execute('is-number.js','const isNumber = (()=>{const module={exports:{}};\n'+dependency+'\nreturn module.exports})()')
+    }
+    if (linked) sheet.textContent = files['style.css']
+    for (const tag of scripts) {
+      const name = tag.getAttribute('src')
+      if (name === 'main.js' || name === 'pricing.js') {
+        if (previous[name] !== files[name]) execute(name,files[name])
+      } else if (!name && !('index.html' in previous)) execute('inline.js',tag.textContent)
+    }
+    previous = files
+  }
+  report('ready','')
+})()
+</script>
+</body>
+</html>

@@ -22,6 +22,20 @@ The tests need port 8787 free. Open **http://127.0.0.1:8787/** on the same machi
 
 Stop the server with Ctrl+C between configurations. Restart it after file edits. The start URL must always be the root, never a previous /run/ URL.
 
+## Playwright WebKit on Windows
+
+Stop any lab server on port 8787 first. Run these optional commands from browserpod-seb with internet access.
+
+```powershell
+npm.cmd install --prefix . --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.66.1
+node node_modules/playwright/cli.js install webkit
+node webkit.mjs
+```
+
+The runner starts its own loopback servers, runs both workloads in fresh temporary contexts, and repeats the calculator in a fresh persistent profile. The separate simulated-no-opfs control hides getDirectory in the page to check feature detection. The last case uses synthetic keys and expects an HTTP 403 from the JS verification gate. No SEB configuration is required. The script overwrites [webkit-results.json](webkit-results.json). Review individual test rows, since Complete only means the sequence ended. A Macintosh user agent can appear on Windows. Check the recorded host OS and browser version when interpreting results.
+
+To repeat the two simulated controls independently of the stock runs, use `node webkit.mjs --controls`. It writes [webkit-controls.json](webkit-controls.json). This feature simulation applies only to the test page in Playwright. The normal dashboard and SEB profiles use the browser's actual storage APIs.
+
 ## Test E · Multi-file frontend in restricted Windows SEB
 
 Use the same saved AEGIS-Windows-Restricted.seb file and its expected pair from Test D. Restart the lab server from browserpod-seb so it picks up the new assets. In the same PowerShell session, if the restricted keys are still set, use
@@ -74,12 +88,12 @@ Use a dedicated test machine with a documented supervisor exit procedure. In Win
 
 | File | Server MODE | Changes and purpose |
 |---|---|---|
-| A.seb | none | Uncheck Exam → Use Browser & Config Keys (send in HTTP header). On Mac use Browser → Select Browser Engine Policy → Prefer Modern (browserWindowWebView=3). Leave URL and content filtering off only for this controlled baseline and B/C to isolate engine and transport effects. This permits external requests and is unsuitable for exams. |
-| B.seb | headers | Enable sendBrowserExamKey to test both HTTP headers. On Mac use Prefer Modern in New Tab + Different Host (2) for a classic first page. Also repeat with Prefer Modern (3) to record missing headers if WKWebView is selected. On Windows keep the default CEF engine. |
-| C.seb | js | Disable sendBrowserExamKey to isolate JS evidence. Choose Prefer Modern (3) on Mac. Keep URLFilterEnableContentFilter false. The API is supplied by supporting clients. No injected bridge is needed. |
+| A.seb | none | Uncheck Exam → Use Browser & Config Keys (send in HTTP header). On Mac use Browser → Select Browser Engine Policy → Force Modern (browserWindowWebView=3). Leave URL and content filtering off only for this controlled baseline and B/C to isolate engine and transport effects. This permits external requests and is unsuitable for exams. |
+| B.seb | headers | Enable sendBrowserExamKey to test both HTTP headers. On Mac use Prefer Modern in New Tab + Different Host (2) for a classic first page. Also repeat with Force Modern (3) to record missing headers if WKWebView is selected. On Windows keep the default CEF engine. |
+| C.seb | js | Disable sendBrowserExamKey to isolate JS evidence. Choose Force Modern (3) on Mac. Keep URLFilterEnableContentFilter false. The API is supplied by supporting clients. No injected bridge is needed. |
 | D.seb | js | Start with C. Enable URLFilterEnable, deny unlisted navigation, block popups, external app links, downloads, clipboard exchange, developer tools and switching apps. Keep only the lab origin navigable. Check the external credit link is blocked. Verify allowed and denied requests with network logs. |
 
-For a classic control choose the classic engine explicitly where available, run A then B. If C fails on a given Mac, record that outcome before altering any setting. SEB 3.x content filtering can force classic even under policy 3. Test a separate D variant with content filtering on and record the resulting engine. Where modern SEB only filters navigation, enforce equivalent egress restrictions with a managed network proxy or firewall. Without that control, label the run navigation-only. Never count a run with unverified egress as a lockdown pass.
+For a classic control choose the classic engine explicitly where available, run A then B. On Mac SEB 3.5+ use Force Modern (3) for D, with both URLFilterEnable and URLFilterEnableContentFilter enabled. Use separate simple allow rules for each required path. WebKit supports a subset of regular expressions. Verify successful rule compilation, a blocked navigation and a blocked embedded request separately. Record the selected engine in the SEB log. See [SEB Mac release notes](https://safeexambrowser.org/macosx/mac_release_notes_en.html).
 
 For D allow the lab root, /run/* and local assets. For subresources start with HTTPS rt.browserpod.io/5.0.0/* and the exact registry.npmjs.org package metadata and tarball paths for is-number 7.0.0. Inspect denied paths before adding individual exceptions. A URL rule that also allows top-level browsing to those hosts expands access. Prefer a controlled package mirror or pre-staged dependencies for real exams. Verify a benign unlisted host is blocked at the network layer too. Keep Edge off unless the exact gateway, destination policy and Portal exposure have separately been approved. Broad wildcard access to arbitrary preview servers would defeat the allowlist.
 

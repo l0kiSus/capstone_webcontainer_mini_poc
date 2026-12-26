@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workshop tickets · Aegis</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body data-mode="MODE">
+  <div id="gate" role="status">Opening Aegis…</div>
+  <main hidden>
+    <header>
+      <div class="brand"><span class="mark"></span>Aegis</div>
+      <div class="project"><i data-lucide="panels-top-left"></i>Frontend Exam <i data-lucide="chevron-right"></i><strong>Workshop tickets</strong></div>
+      <div class="spacer"></div>
+      <span id="verification"></span>
+      <button id="run" title="Run project (Ctrl+Enter)"><i data-lucide="play"></i>Run code</button>
+    </header>
+    <div id="workspace">
+      <aside>
+        <div class="bar"><i data-lucide="files"></i>Explorer</div>
+        <button id="folder" aria-expanded="true"><i data-lucide="chevron-down"></i><i data-lucide="folder-open"></i>workshop-tickets</button>
+        <nav aria-label="Project files"></nav>
+      </aside>
+      <div id="center">
+        <div id="tabs" aria-label="Open files"></div>
+        <div id="editor"></div>
+        <section id="output">
+          <div class="bar">
+            <button id="terminalTab" class="active"><i data-lucide="terminal"></i>Terminal</button>
+            <button id="consoleTab"><i data-lucide="square-terminal"></i>Console <span id="errors"></span></button>
+            <button id="serverTab">Server</button>
+            <div class="spacer"></div>
+            <button id="clear" aria-label="Clear output" title="Clear output"><i data-lucide="trash-2"></i></button>
+            <button id="collapse" aria-label="Toggle output" title="Toggle output"><i data-lucide="chevron-down"></i></button>
+          </div>
+          <div id="terminal"><div id="shellStatus" role="status">Connecting to BrowserPod…</div><div id="shell"></div></div>
+          <div id="console" hidden>
+            <div id="messages" class="log" role="log"></div>
+            <form id="prompt">
+              <span aria-hidden="true">›</span>
+              <input id="expression" aria-label="JavaScript expression" placeholder="Evaluate a JavaScript expression" autocomplete="off" spellcheck="false" disabled>
+            </form>
+          </div>
+          <div id="server" class="log" role="log" hidden></div>
+        </section>
+      </div>
+      <section id="preview">
+        <div class="bar">
+          <i data-lucide="monitor"></i>Live preview
+          <div class="spacer"></div>
+          <button id="refresh" title="Reload preview" aria-label="Reload preview"><i data-lucide="rotate-cw"></i></button>
+          <button id="expand" title="Toggle expanded preview" aria-label="Toggle expanded preview"><i data-lucide="maximize-2"></i></button>
+        </div>
+        <div id="screen"></div>
+        <div id="previewStatus"><span class="dot"></span><span id="source">Local preview</span><div class="spacer"></div><a href="https://browserpod.io" target="_blank" rel="noreferrer">Powered by BrowserPod</a></div>
+      </section>
+    </div>
+    <footer>
+      <button id="explorer" title="Toggle explorer" aria-label="Toggle explorer"><i data-lucide="panel-left"></i></button>
+      <span class="dot"></span><span id="status" role="status">Editor ready</span>
+      <div class="spacer"></div>
+      <span id="cursor"></span><span>Spaces: 2</span><span>UTF-8</span><span id="language"></span>
+    </footer>
+  </main>
+</body>
+</html>

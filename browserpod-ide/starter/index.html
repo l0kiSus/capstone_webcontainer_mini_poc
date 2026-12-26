@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Workshop tickets</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <article class="ticket">
+    <header>
+      <div class="pass">✳ &nbsp;WORKSHOP PASS</div>
+      <h1>Creative<br>Coding</h1>
+    </header>
+
+    <section>
+      <div class="row">
+        <div>
+          <strong>Tickets</strong>
+          <p id="rate"></p>
+        </div>
+        <div class="stepper">
+          <button id="less" aria-label="Remove ticket">−</button>
+          <span id="count">1</span>
+          <button id="more" aria-label="Add ticket">+</button>
+        </div>
+      </div>
+      <div class="row total">
+        <strong>Total</strong>
+        <b id="total"></b>
+      </div>
+    </section>
+
+    <footer>
+      <div class="barcode"></div>
+      <small>CCW &nbsp;·&nbsp; 0248</small>
+    </footer>
+  </article>
+
+  <script src="main.js"></script>
+  <script src="pricing.js"></script>
+</body>
+</html>

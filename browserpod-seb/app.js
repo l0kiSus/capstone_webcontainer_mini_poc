@@ -58,18 +58,43 @@ async function test(name, available, fn, ms = 6000) {
     return true
   } catch (error) {
     let reason = String(error?.stack || error)
+    if (error?.message && !reason.includes(error.message)) reason = String(error) + '\n' + reason
     if (edgeKey) reason = reason.replaceAll(edgeKey,'[redacted]')
     render(name,'Available but execution failed',Math.round(performance.now()-start),reason)
     return false
   }
 }
-function workerProbe() {
-  const url = URL.createObjectURL(new Blob(['onmessage=e=>postMessage(e.data+1)'],{type:'text/javascript'}))
+async function probeSyncStorage() {
+  let directory, handle, result
+  const name = 'aegis-' + crypto.randomUUID()
+  let operation = 'getDirectory'
+  try {
+    directory = await navigator.storage.getDirectory()
+    operation = 'getFileHandle'
+    const file = await directory.getFileHandle(name,{create:true})
+    operation = 'createSyncAccessHandle'
+    handle = await file.createSyncAccessHandle()
+    operation = 'write/read'
+    handle.write(new Uint8Array([42]),{at:0})
+    const data = new Uint8Array(1)
+    handle.read(data,{at:0})
+    if (data[0]!==42) throw Error('Read mismatch')
+    result = 42
+  } catch (error) {
+    result = operation + ': ' + error
+  } finally {
+    handle?.close()
+    if (directory) await directory.removeEntry(name).catch(()=>{})
+  }
+  postMessage(result)
+}
+function workerProbe(source='onmessage=e=>postMessage(e.data+1)') {
+  const url = URL.createObjectURL(new Blob([source],{type:'text/javascript'}))
   let worker
   return limit(new Promise((resolve,reject)=>{
     worker = new Worker(url)
     worker.onerror = e=>reject(Error(e.message))
-    worker.onmessage = e=>e.data === 42 ? resolve() : reject(Error('Wrong reply'))
+    worker.onmessage = e=>e.data === 42 ? resolve() : reject(Error(String(e.data)))
     worker.postMessage(41)
   }),4000).finally(()=>{worker?.terminate();URL.revokeObjectURL(url)})
 }
@@ -156,6 +181,8 @@ async function capabilities() {
   })
   await test('IndexedDB','indexedDB' in window,database)
   await test('OPFS',navigator.storage?.getDirectory,async()=>{await navigator.storage.getDirectory()})
+  await test('OPFS worker file access',window.Worker && navigator.storage?.getDirectory,
+    ()=>workerProbe('onmessage = ' + probeSyncStorage.toString()))
   for (const type of ['localStorage','sessionStorage']) await test(type,type in window,()=>{
     const storage = window[type]
     storage.setItem('aegis-probe','ok')

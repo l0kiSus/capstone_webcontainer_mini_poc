@@ -86,6 +86,35 @@ On Chrome the pod initialized in 2460 ms. Writing seven files took 135 ms, insta
 
 The guest HTTP polling bridge updates one pricing script in the running sandbox. This does not establish framework HMR, general network isolation or the performance of a full course project. The prior SEB D pass applies to the baseline workload only.
 
+## Playwright WebKit on Windows
+
+Windows 10.0.26300, Playwright 1.66.1, WebKit 27.2 build 2413, BrowserPod 5.0.0. Headless loopback runs used the ordinary dashboard with COOP same-origin and COEP require-corp. The Macintosh UA is emulated. Safari and SEB on macOS remain **NOT TESTED**.
+
+| Case | Observed outcome | Status |
+|---|---|---|
+| Default temporary context, baseline | SDK loaded. BrowserPod.boot timed out, 89013 ms for initialization. | FAIL |
+| Default temporary context, calculator | Same failure, 89014 ms. | FAIL |
+| Fresh persistent context, calculator | Directory opened. Worker synchronous file access failed. Initialization timed out at 89003 ms. | FAIL |
+| JS verification without SEB | Server returned 403 for missing BEK before initialization. | PASS for rejection |
+| Simulated absence of OPFS, baseline | All ten runtime checks passed, including refreshed snapshot and restart. | PASS for control only |
+| Simulated absence of OPFS, calculator | Booted in 2793 and 3254 ms. npm install, server, rendering and first simulated increment to $24 succeeded twice. Price edit timed out at 10074 and 10097 ms. | PARTIAL for control only |
+
+Isolation, Wasm threads and SIMD, SharedArrayBuffer, toResizableBuffer, Atomics.waitAsync, workers and IndexedDB passed. The temporary profiles returned UnknownError from getDirectory. The persistent profile returned NotSupportedError at createSyncAccessHandle in a worker. BrowserPod emitted corresponding unhandled rejections. Chrome passed the worker storage probe.
+
+In the diagnostic control, Playwright removed the page's getDirectory API before the SDK loaded. This isolated an apparent storage selection problem. It is a modified environment and supplies no native Mac compatibility evidence. The calculator deadline measures receipt of a changed price. The test cannot distinguish a delayed update from a lost update. Repeat paired runs shared host resources, so times are diagnostic only.
+
+See the [main run](webkit-results.json), [control reruns](webkit-controls.json) and [reproduction instructions](README.md#playwright-webkit-on-windows).
+
+## React and Vite IDE
+
+| Environment | Evidence | Outcome |
+|---|---|---|
+| Chrome on Windows, demo mode | Automated smoke test confirmed the same document and three tickets after heading, pricing and CSS edits. The total became $54. Explicit Run reset the count. Fixing invalid JSX restored the preview. | PASS |
+| Windows SEB, restricted profile with JS verification | User confirmed the manual exercise worked. Three tickets at $36 stayed selected through the App.jsx heading edit and pricing.js change to $18 each, yielding $54 without Run. | PASS for the manual exercise |
+| macOS Safari and native SEB | No physical run of this exercise. | NOT TESTED |
+
+The [IDE exercise](../browserpod-ide/README.md#react-and-vite-exercise) uses staged npm packages, a Vite HMR WebSocket inside BrowserPod and a custom bridge to React Refresh. CSS updates, explicit reset and JSX error recovery were not separately confirmed in SEB. This run did not test direct browser WebSockets or arbitrary npm installs.
+
 ## Deployment decision
 
 Run [A through D](README.md) on macOS, starting with Safari 27+ and WKWebView. Require an authenticated boot, interactive preview of the intended workload, denied navigation and denied unapproved network requests on each OS. JS verification is the preferred common path. If modern WebKit cannot boot or the institution cannot enforce egress while using it, evaluate an isolated server execution option before committing.

@@ -1,0 +1,348 @@
+{
+  "os": "win32 10.0.26300",
+  "playwright": "1.66.1",
+  "webkit": "27.2",
+  "runs": {
+    "baseline-none-simulated-no-opfs": {
+      "errors": [
+        "https://registry.npmjs.org/npm Load request cancelled"
+      ],
+      "verificationHTTP": 200,
+      "phase": "Complete",
+      "dashboard": {
+        "info": [
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "Win32",
+          "No SEB version",
+          "none"
+        ],
+        "network": "local snapshot",
+        "violations": [],
+        "results": {
+          "SEB verification": {
+            "status": "Supported",
+            "ms": 6,
+            "details": "Baseline"
+          },
+          "Initialize": {
+            "status": "Supported",
+            "ms": 2911,
+            "details": "local snapshot · Create fetch network 120 ms · BrowserPod.boot 2777 ms · Create terminal 13 ms"
+          },
+          "Dynamic SDK import": {
+            "status": "Supported",
+            "ms": 263,
+            "details": ""
+          },
+          "Hello World": {
+            "status": "Supported",
+            "ms": 10427,
+            "details": "Hello World"
+          },
+          "Virtual files": {
+            "status": "Supported",
+            "ms": 312,
+            "details": ""
+          },
+          "Multiple files": {
+            "status": "Supported",
+            "ms": 7644,
+            "details": "result=42"
+          },
+          "Dependency": {
+            "status": "Supported",
+            "ms": 34822,
+            "details": "\u001b[33mtrue\u001b[39m"
+          },
+          "HTTP server": {
+            "status": "Supported",
+            "ms": 19820,
+            "details": "HTTP GET from guest succeeded"
+          },
+          "Interactive preview": {
+            "status": "Supported",
+            "ms": 5586,
+            "details": "local snapshot · simulated click acknowledged, version 1"
+          },
+          "stdout + stderr": {
+            "status": "Supported",
+            "ms": 5404,
+            "details": "OUT_42\nERR_42"
+          },
+          "File update": {
+            "status": "Supported",
+            "ms": 5819,
+            "details": "local snapshot · simulated click acknowledged, version 2"
+          },
+          "Restart": {
+            "status": "Supported",
+            "ms": 6538,
+            "details": "Fresh keyless boot after navigation, including reload: 6573 ms"
+          },
+          "Secure context": {
+            "status": "Supported",
+            "ms": 0,
+            "details": ""
+          },
+          "Cross-origin isolation": {
+            "status": "Supported",
+            "ms": 0,
+            "details": ""
+          },
+          "WebAssembly": {
+            "status": "Supported",
+            "ms": 11,
+            "details": ""
+          },
+          "Wasm threads": {
+            "status": "Supported",
+            "ms": 13,
+            "details": ""
+          },
+          "Wasm SIMD": {
+            "status": "Supported",
+            "ms": 2,
+            "details": ""
+          },
+          "SharedArrayBuffer": {
+            "status": "Supported",
+            "ms": 0,
+            "details": ""
+          },
+          "WebAssembly.Memory.toResizableBuffer": {
+            "status": "Supported",
+            "ms": 0,
+            "details": ""
+          },
+          "Atomics": {
+            "status": "Supported",
+            "ms": 0,
+            "details": ""
+          },
+          "Atomics.waitAsync": {
+            "status": "Supported",
+            "ms": 4,
+            "details": ""
+          },
+          "Web Worker": {
+            "status": "Supported",
+            "ms": 11,
+            "details": ""
+          },
+          "Service Worker": {
+            "status": "Supported",
+            "ms": 31,
+            "details": ""
+          },
+          "IndexedDB": {
+            "status": "Supported",
+            "ms": 61,
+            "details": ""
+          },
+          "OPFS": {
+            "status": "Not supported",
+            "ms": null,
+            "details": ""
+          },
+          "OPFS worker file access": {
+            "status": "Not supported",
+            "ms": null,
+            "details": ""
+          },
+          "localStorage": {
+            "status": "Supported",
+            "ms": 0,
+            "details": ""
+          },
+          "sessionStorage": {
+            "status": "Supported",
+            "ms": 0,
+            "details": ""
+          },
+          "WebSocket": {
+            "status": "Supported",
+            "ms": 0,
+            "details": "API present only. No echo endpoint."
+          },
+          "Sandboxed iframe": {
+            "status": "Supported",
+            "ms": 30,
+            "details": ""
+          },
+          "COOP / COEP": {
+            "status": "Supported",
+            "ms": 15,
+            "details": "same-origin / require-corp"
+          }
+        }
+      }
+    },
+    "frontend-none-simulated-no-opfs": {
+      "errors": [],
+      "verificationHTTP": 200,
+      "phase": "Stopped at Hot price update",
+      "dashboard": {
+        "info": [
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+          "Win32",
+          "No SEB version",
+          "none"
+        ],
+        "network": "Frontend · guest HTTP polling",
+        "violations": [],
+        "results": {
+          "SEB verification": {
+            "status": "Supported",
+            "ms": 6,
+            "details": "Baseline"
+          },
+          "Initialize": {
+            "status": "Supported",
+            "ms": 3254,
+            "details": "Frontend · guest HTTP polling · Create fetch network 124 ms · BrowserPod.boot 3114 ms · Create terminal 16 ms"
+          },
+          "Dynamic SDK import": {
+            "status": "Supported",
+            "ms": 262,
+            "details": ""
+          },
+          "Secure context": {
+            "status": "Supported",
+            "ms": 0,
+            "details": ""
+          },
+          "Cross-origin isolation": {
+            "status": "Supported",
+            "ms": 0,
+            "details": ""
+          },
+          "WebAssembly": {
+            "status": "Supported",
+            "ms": 7,
+            "details": ""
+          },
+          "Wasm threads": {
+            "status": "Supported",
+            "ms": 10,
+            "details": ""
+          },
+          "Wasm SIMD": {
+            "status": "Supported",
+            "ms": 5,
+            "details": ""
+          },
+          "SharedArrayBuffer": {
+            "status": "Supported",
+            "ms": 0,
+            "details": ""
+          },
+          "WebAssembly.Memory.toResizableBuffer": {
+            "status": "Supported",
+            "ms": 0,
+            "details": ""
+          },
+          "Atomics": {
+            "status": "Supported",
+            "ms": 0,
+            "details": ""
+          },
+          "Atomics.waitAsync": {
+            "status": "Supported",
+            "ms": 4,
+            "details": ""
+          },
+          "Web Worker": {
+            "status": "Supported",
+            "ms": 17,
+            "details": ""
+          },
+          "Service Worker": {
+            "status": "Supported",
+            "ms": 29,
+            "details": ""
+          },
+          "IndexedDB": {
+            "status": "Supported",
+            "ms": 62,
+            "details": ""
+          },
+          "OPFS": {
+            "status": "Not supported",
+            "ms": null,
+            "details": ""
+          },
+          "OPFS worker file access": {
+            "status": "Not supported",
+            "ms": null,
+            "details": ""
+          },
+          "localStorage": {
+            "status": "Supported",
+            "ms": 0,
+            "details": ""
+          },
+          "sessionStorage": {
+            "status": "Supported",
+            "ms": 0,
+            "details": ""
+          },
+          "WebSocket": {
+            "status": "Supported",
+            "ms": 0,
+            "details": "API present only. No echo endpoint."
+          },
+          "Sandboxed iframe": {
+            "status": "Supported",
+            "ms": 29,
+            "details": ""
+          },
+          "COOP / COEP": {
+            "status": "Supported",
+            "ms": 15,
+            "details": "same-origin / require-corp"
+          },
+          "Project files": {
+            "status": "Supported",
+            "ms": 1363,
+            "details": "index.html, main.js, style.css, pricing.js, package.json, dev.cjs, watch.cjs"
+          },
+          "npm install": {
+            "status": "Supported",
+            "ms": 37754,
+            "details": "is-number@7.0.0"
+          },
+          "Dev server": {
+            "status": "Supported",
+            "ms": 20866,
+            "details": "npm run dev · guest 127.0.0.1:3000"
+          },
+          "Live preview": {
+            "status": "Supported",
+            "ms": 10696,
+            "details": "Guest HTTP page rendered · 1 ticket for $12"
+          },
+          "Ticket interaction": {
+            "status": "Supported",
+            "ms": 62,
+            "details": "2 tickets · $24"
+          },
+          "Hot price update": {
+            "status": "Available but execution failed",
+            "ms": 10097,
+            "details": "Error: Timed out waiting for preview or server signal\ncheck@http://127.0.0.1:8787/app.js:161:23\nwaitFor@http://127.0.0.1:8787/app.js:32:12\nasync changePrice@http://127.0.0.1:8787/app.js:95:18"
+          },
+          "Interaction after update": {
+            "status": "Not tested",
+            "ms": null,
+            "details": ""
+          },
+          "Visible controls": {
+            "status": "Not tested",
+            "ms": null,
+            "details": ""
+          }
+        }
+      }
+    }
+  }
+}
